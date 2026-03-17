@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Markdown with Block Editor
  * Description:       You can edit markdown in a VSCode-like editor on the block editor.
- * Version:           0.1.2
+ * Version:           0.1.3
  * Requires at least: 6.8
  * Requires PHP:      8.0.30
  * Author:            denkikurage
@@ -208,9 +208,6 @@ add_filter(
 		return $snippets;
 	}
 );
-
-
-
 
 
 add_action(

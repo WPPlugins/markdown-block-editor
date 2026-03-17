@@ -2,7 +2,7 @@
 Contributors: denkikurage
 Tags: markdown, vscode
 Tested up to: 6.9
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 6.8
@@ -41,8 +41,7 @@ for example. (add bold, strikethrough, text decorations, adding images, code hig
 You can edit Markdown while viewing a preview in the block editor.
 Please see the link below for detailed instructions on how to use it.
 
-https://github.com/denki-kurage/markdown-editor/blob/master/packages/markdown-block-editor/document/readme.en.md
-
+[https://github.com/denki-kurage/markdown-editor/blob/master/packages/markdown-block-editor/document/readme.en.md](https://github.com/denki-kurage/markdown-editor/blob/master/packages/markdown-block-editor/document/readme.en.md)
 
 = The IME display position is shifted. =
 
@@ -56,13 +55,12 @@ We cannot address this issue until the Monaco Editor is fixed.
 
 The source code is here.
 
-https://github.com/denki-kurage/markdown-editor/tree/master/packages/markdown-block-editor
-
+[https://github.com/denki-kurage/markdown-editor/tree/master/packages/markdown-block-editor](https://github.com/denki-kurage/markdown-editor/tree/master/packages/markdown-block-editor)
 
 This software uses the following packages:
 
-https://github.com/denki-kurage/markdown-editor/blob/master/packages/markdown-block-editor/THIRD-PARTY-NOTICES.txt
-https://github.com/denki-kurage/markdown-editor/blob/master/packages/markdown-core/THIRD-PARTY-NOTICES.txt
+[https://github.com/denki-kurage/markdown-editor/blob/master/packages/markdown-block-editor/THIRD-PARTY-NOTICES.txt](https://github.com/denki-kurage/markdown-editor/blob/master/packages/markdown-block-editor/THIRD-PARTY-NOTICES.txt)
+[https://github.com/denki-kurage/markdown-editor/blob/master/packages/markdown-core/THIRD-PARTY-NOTICES.txt](https://github.com/denki-kurage/markdown-editor/blob/master/packages/markdown-core/THIRD-PARTY-NOTICES.txt)
 
 
 
