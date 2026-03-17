@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Markdown with Block Editor
  * Description:       You can edit markdown in a VSCode-like editor on the block editor.
- * Version:           0.1.1
+ * Version:           0.1.2
  * Requires at least: 6.8
  * Requires PHP:      8.0.30
  * Author:            denkikurage
@@ -40,6 +40,15 @@ add_action(
 		add_theme_support( 'align-wide' );
 	}
 );
+
+
+
+
+
+
+
+
+
 
 
 add_filter(
@@ -90,6 +99,116 @@ add_filter(
 );
 
 
+add_filter(
+	'markdown_block_editor_snippets',
+	function ( $snippets ) {
+		$snippets[] = [
+			'prefix'      => 'details',
+			'body'        => implode(
+				"\n",
+				[
+					'<details>',
+					'	<summary>${1:summary}</summary>',
+					'	${2:content}',
+					'</details>',
+				]
+			),
+			'description' => '折り畳みのマークダウンスニペット',
+		];
+		$snippets[] = [
+			'prefix'      => 'table',
+			'body'        => implode(
+				"\n",
+				[
+					'| ${1:Header} | ${2:Header} |',
+					'| --- | --- |',
+					'| ${3:Content} | ${4:Content} |',
+				]
+			),
+			'description' => 'テーブルのマークダウンスニペット',
+		];
+		$snippets[] = [
+			'prefix'      => 'codeblock',
+			'body'        => implode(
+				"\n",
+				[
+					'``` ${1:language}',
+					'${2:code}',
+					'```',
+				]
+			),
+			'description' => 'コードブロックのマークダウンスニペット',
+		];
+		$snippets[] = [
+			'prefix'      => 'blockquote',
+			'body'        => implode(
+				"\n",
+				[
+					'> ${1:quote}',
+					'> ${2:quote}',
+				]
+			),
+			'description' => '引用のマークダウンスニペット',
+		];
+		$snippets[] = [
+			'prefix'      => 'list',
+			'body'        => implode(
+				"\n",
+				[
+					'- ${1:item}',
+					'- ${2:item}',
+					'- ${3:item}',
+				]
+			),
+			'description' => 'リストのマークダウンスニペット',
+		];
+		$snippets[] = [
+			'prefix'      => 'link',
+			'body'        => implode(
+				"\n",
+				[
+					'[${1:text}](${2:url})',
+				]
+			),
+			'description' => 'リンクのマークダウンスニペット',
+		];
+		$snippets[] = [
+			'prefix'      => 'image',
+			'body'        => implode(
+				"\n",
+				[
+					'![${1:alt}](${2:url})',
+				]
+			),
+			'description' => '画像のマークダウンスニペット',
+		];
+		$snippets[] = [
+			'prefix'      => 'heading',
+			'body'        => implode(
+				"\n",
+				[
+					'# ${1:Heading 1}',
+					'## ${2:Heading 2}',
+					'### ${3:Heading 3}',
+				]
+			),
+			'description' => '見出しのマークダウンスニペット',
+		];
+		$snippets[] = [
+			'prefix'      => 'checkbox',
+			'body'        => implode(
+				"\n",
+				[
+					'- [ ] ${1:Task}',
+					'- [x] ${2:Completed Task}',
+				]
+			),
+			'description' => 'チェックボックスのマークダウンスニペット',
+		];
+		return $snippets;
+	}
+);
+
 
 
 
@@ -99,7 +218,7 @@ add_action(
 	function () {
 
 		$op = [
-			'fontSize'        => 12,
+			'fontSize'        => 16,
 			'fontFamily'      => '',
 			'prismTheme'      => 'tommorow',
 			'monacoTheme'     => 'vs-dark',
@@ -129,8 +248,8 @@ add_action(
 				if ( $front_css ) {
 					wp_enqueue_style( 'markdown_block_editor_front_css', $front_css, [], 1 );
 				}
-				wp_enqueue_style( 'markdown_block_editor_prism_theme', $p . "prismjs/{$prism}/prism.css", []);
-				wp_enqueue_script( 'markdown_block_editor_prism_theme', $p . "prismjs/{$prism}/prism.js", []);
+				wp_enqueue_style( 'markdown_block_editor_prism_theme', $p . "prismjs/{$prism}/prism.css", [] );
+				wp_enqueue_script( 'markdown_block_editor_prism_theme', $p . "prismjs/{$prism}/prism.js", [] );
 			}
 		);
 
@@ -196,7 +315,7 @@ add_action(
 								$admin_themes  = apply_filters( 'markdown_block_editor_admin_themes', [] );
 								$prism_themes  = apply_filters( 'markdown_block_editor_prism_themes', [] );
 								$monaco_themes = apply_filters( 'markdown_block_editor_monaco_themes', [] );
-
+								$snippets      = apply_filters( 'markdown_block_editor_snippets', [] );
 								$theme_url     = get_template_directory_uri();
 								$front_themes  = array_map( fn( $v, $k )  => [ 'key' => $k, 'name' => $v[0], 'url' => $v[1] ], $front_themes, array_keys( $front_themes ) );
 								$admin_themes  = array_map( fn( $v, $k )  => [ 'key' => $k, 'name' => $v[0], 'url' => $v[1] ], $admin_themes, array_keys( $admin_themes ) );
@@ -208,6 +327,7 @@ add_action(
 									'prismThemes'  => $prism_themes,
 									'monacoThemes' => $monaco_themes,
 									'themeUrl'     => get_template_directory_uri(),
+									'snippets'      => $snippets,
 								];
 
 								return rest_ensure_response( $data );
@@ -220,3 +340,6 @@ add_action(
 		);
 	}
 );
+
+
+
