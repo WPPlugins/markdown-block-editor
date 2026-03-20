@@ -2,7 +2,7 @@
 Contributors: denkikurage
 Tags: markdown, vscode
 Tested up to: 6.9
-Stable tag: 0.1.3
+Stable tag: 0.1.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 6.8
@@ -16,6 +16,12 @@ You can edit markdown in a VSCode-like editor on the block editor.
 You can write Markdown using a VSCode-like editor. 
 It provides minimal functionality for editing Markdown.
 for example. (add bold, strikethrough, text decorations, adding images, code highlighting, and table formatting, etc...)
+
+
+**YoutTube**
+
+[https://www.youtube.com/watch?v=gg4OQWs79JE&t=7s](https://www.youtube.com/watch?v=gg4OQWs79JE&t=7s)
+
 
 
 == Screenshots ==
@@ -69,6 +75,12 @@ This software uses the following packages:
 
 
 == Changelog ==
+
+= 0.1.4 =
+* Bug fixes for appContext and toolbar commands.
+
+= 0.1.2 =
+* Snippets added. You can also add custom snippets using hooks.
 
 = 0.1.0 =
 * Release
